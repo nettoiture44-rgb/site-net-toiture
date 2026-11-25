@@ -56,7 +56,7 @@ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){say('ko','Cette adresse e-mail ne sem
 if(!document.getElementById('g-ok').checked){say('ko','Merci de cocher la case d’accord.');return;}
 var p=new URLSearchParams();p.set('action','guide_gratuit');p.set('requestId','guide-'+Date.now().toString(36)+Math.random().toString(36).slice(2,10));p.set('website',String(d.get('website')||''));p.set('prenom',pr);p.set('email',em);p.set('source',(new URLSearchParams(location.search)).get('src')||'site');
 b.disabled=true;b.textContent='Envoi en cours…';
-fetch(API,{method:'POST',mode:'no-cors',body:p}).then(function(){f.reset();say('ok','Merci ! Le guide arrive dans votre boîte mail dans quelques instants. Pensez à regarder vos courriers indésirables.');b.textContent='Guide envoyé';}).catch(function(){b.disabled=false;b.textContent='Recevoir mon guide gratuit';say('ko','L’envoi n’a pas abouti. Réessayez ou appelez Frédéric au 06 85 09 48 55.');});});})();</script></div></section>
+Promise.race([fetch(API,{method:'POST',mode:'no-cors',keepalive:true,body:p}),new Promise(function(r){setTimeout(r,2500);})]).then(function(){f.reset();say('ok','Merci ! Le guide arrive dans votre boîte mail dans quelques instants. Pensez à regarder vos courriers indésirables.');b.textContent='Guide envoyé';}).catch(function(){b.disabled=false;b.textContent='Recevoir mon guide gratuit';say('ko','L’envoi n’a pas abouti. Réessayez ou appelez Frédéric au 06 85 09 48 55.');});});})();</script></div></section>
 </main>
 
   <footer><span>NET TOITURE</span><span>L’expert de l’entretien de votre couverture</span><a href="zones.html">Zones d’intervention</a><a href="mentions-legales.html">Mentions légales</a></footer>
