@@ -45,7 +45,7 @@
 
       <div class="orion-request"><h3>Demander un devis à Frédéric</h3><p>Décrivez votre projet et laissez vos coordonnées : Frédéric vous rappelle pour fixer une visite. Cette demande ne vous engage pas à commander des travaux.</p><p class="privacy-note">Vous préférez échanger directement ? Appelez le <a href="tel:+33685094855">06 85 09 48 55</a>.</p><style>
 .nt-form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
-.nt-form .full{grid-column:1/-1}
+.nt-form .full{grid-column:1/-1}.nt-photos input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}.nt-ph-title{display:block;font-weight:600;margin-bottom:8px}.nt-ph-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.nt-form label.nt-ph-btn{display:inline-block;padding:12px 20px;margin:0;border-radius:10px;background:#45a96d;color:#fff !important;font-size:1rem;font-weight:700;cursor:pointer}.nt-form label.nt-ph-btn:hover{background:#278653}#nt-ph-info{color:#4a5a66;font-size:.95rem}.nt-photos input[type=file]:focus-visible+*{outline:2px solid #45a96d}
 .nt-form label{display:block;font-weight:700;font-size:.92rem;color:#0c2d48;margin-bottom:6px}
 .nt-form input,.nt-form select{width:100%;font:inherit;font-size:1rem;color:#1a2b3c;background:#fff;border:1.5px solid #cfd8e0;border-radius:10px;padding:13px 14px;transition:border-color .15s,box-shadow .15s}
 .nt-form input:focus,.nt-form select:focus{outline:none;border-color:#39a96b;box-shadow:0 0 0 3px rgba(57,169,107,.2)}
@@ -67,8 +67,9 @@
 <div><label for="nt-cp">Code postal</label><input id="nt-cp" name="codePostal" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" required></div>
 <div><label for="nt-ville">Commune</label><input id="nt-ville" name="ville" autocomplete="address-level2" maxlength="100" required></div>
 <div class="full"><label for="nt-presta">Prestation souhaitée</label><select id="nt-presta" name="prestation" required><option value="">Choisir…</option><option value="Nettoyage toiture">Nettoyage toiture</option><option value="Nettoyage façades">Nettoyage façades</option><option value="Antimousse toiture">Antimousse toiture</option><option value="Hydrofuge toiture">Hydrofuge toiture</option><option value="Hydrofuge façades">Hydrofuge façades</option><option value="Traitement de charpente">Traitement de charpente</option><option value="Isolation des combles">Isolation des combles</option><option value="Velux">Velux</option><option value="Couverture/ réfection">Couverture / réfection</option><option value="Autre">Autre</option></select></div>
+<div class="full nt-photos"><span class="nt-ph-title">Photos de votre toiture (facultatif, 5 maximum)</span><div class="nt-ph-row"><label for="nt-photos" class="nt-ph-btn">📷 Choisir des photos</label><span id="nt-ph-info">Aucune photo choisie</span></div><input id="nt-photos" type="file" accept="image/*" multiple><p class="privacy-note" style="margin:6px 0 0">Avec quelques photos prises depuis le sol ou une fenêtre, je peux vous donner un premier avis sans me déplacer. Les photos sont utilisées uniquement pour votre demande.</p></div>
 <div class="hp" aria-hidden="true"><label>Ne pas remplir<input name="website" tabindex="-1" autocomplete="off"></label></div>
-<label class="nt-consent full"><input type="checkbox" id="nt-ok" required><span>J’accepte que Net Toiture utilise ces informations pour étudier ma demande et me recontacter.</span></label>
+<label class="nt-consent full"><input type="checkbox" id="nt-ok" required><span>J’accepte que Net Toiture utilise ces informations et mes éventuelles photos pour étudier ma demande et me recontacter.</span></label>
 <div class="full"><button class="nt-send" type="submit">Envoyer ma demande de devis</button></div>
 <div class="nt-msg full" id="nt-msg" role="status" aria-live="polite"></div>
 </form><p class="privacy-note">Vos données sont utilisées uniquement par Net Toiture pour étudier votre demande et suivre votre dossier. <a href="mentions-legales.html">Utilisation de vos données</a>.</p><script>(function(){var API='https://script.google.com/macros/s/AKfycbzUN7qWpjLulJsit59KBGYjmvzsAvAZocpcyJJD9o2nCeb5NsvHyZmRZxVmRlgpIy05/exec';var f=document.getElementById('nt-devis');if(!f)return;var m=document.getElementById('nt-msg');var b=f.querySelector('.nt-send');
@@ -95,7 +96,17 @@ Promise.race([fetch(API,{method:'POST',mode:'no-cors',keepalive:true,body:p}),ne
         </div>
       </div>
     </section>
-  </main>
+  <script>(function(){var API='https://script.google.com/macros/s/AKfycbzc6qBSV2UHWUT0pzplKDQzULqFWfYo2xQp4plgbsx5_RZublzkRhn0eC3JQkIXZqHQSw/exec';
+var f=document.getElementById('nt-devis'),m=document.getElementById('nt-msg'),inp=document.getElementById('nt-photos');if(!f||!m||!inp)return;
+var snap=null;
+function resize(file){return new Promise(function(res){try{var fr=new FileReader();fr.onerror=function(){res(null);};fr.onload=function(){var im=new Image();im.onerror=function(){res(null);};im.onload=function(){var M=1400,w=im.width,h=im.height,k=Math.min(1,M/Math.max(w,h));var c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);var d=c.toDataURL('image/jpeg',0.8).split(',')[1];res(d&&d.length<2500000?d:null);};im.src=fr.result;};fr.readAsDataURL(file);}catch(e){res(null);}});}
+inp.addEventListener('change',function(){var n=inp.files.length,i=document.getElementById('nt-ph-info');if(i)i.textContent=n?(n+(n>1?' photos choisies':' photo choisie')):'Aucune photo choisie';if(inp.files.length>5){m.className='nt-msg full ko';m.textContent='5 photos au maximum : seules les 5 premières seront envoyées.';}});
+f.addEventListener('submit',function(){var files=[].slice.call(inp.files||[],0,5);if(!files.length){snap=null;return;}
+function v(id){var e=document.getElementById(id);return e?e.value.trim():'';}
+var d=new FormData(f);snap={nom:(String(d.get('prenom')||'')+' '+String(d.get('nom')||'')).trim(),telephone:String(d.get('telephone')||''),email:String(d.get('email')||''),ville:String(d.get('ville')||''),prestation:String(d.get('prestation')||''),surface:v('nt-surface'),adresse:String(d.get('adresse')||''),id:'photos-'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),p:Promise.all(files.map(resize))};},true);
+new MutationObserver(function(){if(snap&&/\bok\b/.test(m.className)){var s=snap;snap=null;var ii=document.getElementById('nt-ph-info');if(ii)ii.textContent='Aucune photo choisie';s.p.then(function(arr){arr=arr.filter(Boolean);if(!arr.length)return;var p=new URLSearchParams();p.set('action','photos_toit');p.set('requestId',s.id);p.set('website','');p.set('nom',s.nom);p.set('telephone',s.telephone);p.set('email',s.email);p.set('ville',s.ville);p.set('prestation',s.prestation);p.set('surface',s.surface);p.set('message','Adresse : '+s.adresse);p.set('photos',JSON.stringify(arr));
+return fetch(API,{method:'POST',mode:'no-cors',keepalive:false,body:p}).then(function(){m.textContent+=' Vos photos ont bien été transmises : je les regarde et je vous réponds.';});}).catch(function(){});}}).observe(m,{attributes:true,attributeFilter:['class']});})();</script>
+</main>
 
   <footer><span>NET TOITURE</span><span>L’expert de l’entretien de votre couverture</span><a href="zones.html">Zones d’intervention</a><a href="mentions-legales.html">Mentions légales</a></footer>
   <script src="assets/app.js"></script>
